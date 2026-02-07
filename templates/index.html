@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Case Generator - Powered by Groq & KIMI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-vial"></i>
+                <h1>TestGen <span class="highlight">AI</span></h1>
+            </div>
+            <p class="subtitle">Generate comprehensive test cases using Groq or KIMI AI</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Configuration Section -->
+            <div class="config-section">
+                <div class="config-header">
+                    <label for="provider-select">
+                        <i class="fas fa-cog"></i>
+                        AI Provider Configuration
+                    </label>
+                </div>
+                <div class="config-grid">
+                    <!-- Provider Selection -->
+                    <div class="config-item">
+                        <label for="provider-select">Select Provider</label>
+                        <div class="select-wrapper">
+                            <select id="provider-select">
+                                <option value="groq">🚀 Groq (Llama, Mixtral, Gemma)</option>
+                                <option value="kimi">🌙 KIMI K2 (Moonshot AI)</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Model Selection -->
+                    <div class="config-item">
+                        <label for="model-select">Select Model</label>
+                        <div class="select-wrapper">
+                            <select id="model-select">
+                                <!-- Options populated by JavaScript -->
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- API Key Input -->
+                <div class="config-item api-key-section">
+                    <label for="api-key-input">
+                        <span id="api-key-label">Groq API Key</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="password" 
+                            id="api-key-input" 
+                            placeholder="Enter your API key (stored locally in your browser only)"
+                            autocomplete="off"
+                        >
+                        <button type="button" id="toggle-api-key" class="btn-toggle" title="Show/Hide API Key">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="api-key-hint">
+                        <i class="fas fa-shield-alt"></i>
+                        Your API key is only used for this request and is not stored on any server.
+                        <a id="api-key-link" href="https://console.groq.com/keys" target="_blank">Get API Key <i class="fas fa-external-link-alt"></i></a>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-header">
+                    <label for="query-input">
+                        <i class="fas fa-lightbulb"></i>
+                        Describe your feature or requirement
+                    </label>
+                    <span class="hint">Be as detailed as possible for better results</span>
+                </div>
+                <textarea 
+                    id="query-input" 
+                    placeholder="Example: I need test cases for a user login feature that includes email validation, password strength checks, and two-factor authentication..."
+                    rows="6"
+                ></textarea>
+                <div class="input-actions">
+                    <button id="generate-btn" class="btn-primary">
+                        <i class="fas fa-magic"></i>
+                        Generate Test Cases
+                    </button>
+                    <button id="clear-btn" class="btn-secondary">
+                        <i class="fas fa-trash"></i>
+                        Clear
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading Section -->
+            <div id="loading-section" class="loading-section hidden">
+                <div class="spinner"></div>
+                <p>Generating test cases with <span id="loading-provider">AI</span>...</p>
+                <span class="loading-subtext">This may take a few moments</span>
+            </div>
+
+            <!-- Error Section -->
+            <div id="error-section" class="error-section hidden">
+                <i class="fas fa-exclamation-circle"></i>
+                <p id="error-message"></p>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="results-section hidden">
+                <div class="results-header">
+                    <div class="results-title">
+                        <h2><i class="fas fa-clipboard-check"></i> Generated Test Cases</h2>
+                        <span id="results-meta" class="results-meta"></span>
+                    </div>
+                    <div class="results-actions">
+                        <button id="copy-btn" class="btn-icon" title="Copy to Clipboard">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <button id="download-btn" class="btn-icon" title="Download as TXT">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="results-content">
+                    <pre id="test-cases-output"></pre>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <span class="highlight">Groq</span> & <span class="highlight">KIMI</span> APIs | Built with <i class="fas fa-heart"></i></p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
